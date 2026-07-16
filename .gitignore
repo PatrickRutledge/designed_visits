@@ -1,0 +1,6 @@
+# Ignore everything...
+*
+
+# ...except the published page and this ignore file
+!index.html
+!.gitignore
