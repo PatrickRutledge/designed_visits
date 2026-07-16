@@ -1,0 +1,117 @@
+
+<style>
+.cond-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cond-table th { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-align: left; padding: 8px 12px; border-bottom: 0.5px solid var(--color-border-secondary); }
+.cond-table th.r { text-align: right; }
+.cond-table td { padding: 7px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+.cond-table td.r { text-align: right; font-variant-numeric: tabular-nums; }
+.cond-table tr:last-child td { border-bottom: none; }
+.rank { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); width: 24px; }
+.bar-wrap { width: 160px; }
+.bar-bg { background: var(--color-border-tertiary); border-radius: 3px; height: 6px; width: 100%; }
+.bar-fill { height: 6px; border-radius: 3px; }
+.cat-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; white-space: nowrap; display: inline-block; }
+.cat-cardio  { background: #FAECE7; color: #993C1D; }
+.cat-metab   { background: #FAEEDA; color: #854F0B; }
+.cat-msk     { background: #E1F5EE; color: #0F6E56; }
+.cat-mental  { background: #EEEDFE; color: #534AB7; }
+.cat-renal   { background: #E6F1FB; color: #185FA5; }
+.cat-resp    { background: #EAF3DE; color: #3B6D11; }
+.cat-neuro   { background: #FBEAF0; color: #993556; }
+.cat-opthal  { background: #F1EFE8; color: #5F5E5A; }
+.cat-cancer  { background: #FCEBEB; color: #A32D2D; }
+@media (prefers-color-scheme: dark) {
+  .cat-cardio  { background: #4A1B0C; color: #F0997B; }
+  .cat-metab   { background: #412402; color: #FAC775; }
+  .cat-msk     { background: #04342C; color: #5DCAA5; }
+  .cat-mental  { background: #26215C; color: #AFA9EC; }
+  .cat-renal   { background: #042C53; color: #85B7EB; }
+  .cat-resp    { background: #173404; color: #97C459; }
+  .cat-neuro   { background: #4B1528; color: #ED93B1; }
+  .cat-opthal  { background: #2C2C2A; color: #B4B2A9; }
+  .cat-cancer  { background: #501313; color: #F09595; }
+}
+</style>
+
+<h2 class="sr-only">CMS Chronic Conditions Data Warehouse — 30 chronic conditions ranked by 2022 Medicare FFS beneficiary prevalence</h2>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;">
+  <p style="font-size:12px;color:var(--color-text-secondary);margin:0;">CMS Chronic Conditions Data Warehouse (CCW) · Medicare FFS beneficiaries · 2022 · n≈28.6M</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+    <span class="cat-badge cat-cardio">Cardiovascular</span>
+    <span class="cat-badge cat-metab">Metabolic</span>
+    <span class="cat-badge cat-msk">Musculoskeletal</span>
+    <span class="cat-badge cat-mental">Mental health</span>
+    <span class="cat-badge cat-renal">Renal</span>
+    <span class="cat-badge cat-resp">Respiratory</span>
+    <span class="cat-badge cat-neuro">Neurologic</span>
+    <span class="cat-badge cat-opthal">Ophthalmic</span>
+    <span class="cat-badge cat-cancer">Cancer / other</span>
+  </div>
+</div>
+
+<table class="cond-table">
+<thead>
+  <tr>
+    <th style="width:28px">#</th>
+    <th>Condition</th>
+    <th>Category</th>
+    <th class="r">2022 rate</th>
+    <th class="r bar-wrap">Prevalence</th>
+  </tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+
+<p style="font-size:11px;color:var(--color-text-tertiary);margin-top:10px;">Period prevalence; 1–2 year lookback. Source: CCW Table B.2.a, April 2024.</p>
+
+<script>
+const data = [
+  { name:"Hypertension", cat:"Metabolic", cls:"cat-metab", rate:66.8, bar:"#BA7517" },
+  { name:"Hyperlipidemia", cat:"Metabolic", cls:"cat-metab", rate:65.5, bar:"#BA7517" },
+  { name:"Rheumatoid arthritis / Osteoarthritis", cat:"Musculoskeletal", cls:"cat-msk", rate:36.2, bar:"#1D9E75" },
+  { name:"Diabetes", cat:"Metabolic", cls:"cat-metab", rate:26.4, bar:"#BA7517" },
+  { name:"Cataract", cat:"Ophthalmic", cls:"cat-opthal", rate:26.4, bar:"#888780" },
+  { name:"Benign prostatic hyperplasia (males only)", cat:"Other", cls:"cat-cancer", rate:29.1, bar:"#E24B4A" },
+  { name:"Anemia", cat:"Metabolic", cls:"cat-metab", rate:21.7, bar:"#BA7517" },
+  { name:"Hypothyroidism", cat:"Metabolic", cls:"cat-metab", rate:21.3, bar:"#BA7517" },
+  { name:"Ischemic heart disease", cat:"Cardiovascular", cls:"cat-cardio", rate:21.8, bar:"#D85A30" },
+  { name:"Depression / bipolar / mood disorders", cat:"Mental health", cls:"cat-mental", rate:19.7, bar:"#7F77DD" },
+  { name:"Chronic kidney disease", cat:"Renal", cls:"cat-renal", rate:18.7, bar:"#378ADD" },
+  { name:"Atrial fibrillation and flutter", cat:"Cardiovascular", cls:"cat-cardio", rate:14.1, bar:"#D85A30" },
+  { name:"Glaucoma", cat:"Ophthalmic", cls:"cat-opthal", rate:15.0, bar:"#888780" },
+  { name:"COPD", cat:"Respiratory", cls:"cat-resp", rate:12.8, bar:"#639922" },
+  { name:"Heart failure / non-ischemic heart disease", cat:"Cardiovascular", cls:"cat-cardio", rate:12.3, bar:"#D85A30" },
+  { name:"Prostate cancer (males only)", cat:"Cancer", cls:"cat-cancer", rate:9.9, bar:"#E24B4A" },
+  { name:"Osteoporosis (with/without fracture)", cat:"Musculoskeletal", cls:"cat-msk", rate:11.5, bar:"#1D9E75" },
+  { name:"Non-Alzheimer's dementia", cat:"Neurologic", cls:"cat-neuro", rate:8.7, bar:"#D4537E" },
+  { name:"Asthma", cat:"Respiratory", cls:"cat-resp", rate:7.4, bar:"#639922" },
+  { name:"Breast cancer, female (females only)", cat:"Cancer", cls:"cat-cancer", rate:8.2, bar:"#E24B4A" },
+  { name:"Alzheimer's disease", cat:"Neurologic", cls:"cat-neuro", rate:2.5, bar:"#D4537E" },
+  { name:"Stroke / TIA", cat:"Neurologic", cls:"cat-neuro", rate:7.0, bar:"#D4537E" },
+  { name:"Lung cancer", cat:"Cancer", cls:"cat-cancer", rate:1.3, bar:"#E24B4A" },
+  { name:"Colorectal cancer", cat:"Cancer", cls:"cat-cancer", rate:1.5, bar:"#E24B4A" },
+  { name:"Parkinson's disease", cat:"Neurologic", cls:"cat-neuro", rate:1.9, bar:"#D4537E" },
+  { name:"Pneumonia (all-cause)", cat:"Respiratory", cls:"cat-resp", rate:1.3, bar:"#639922" },
+  { name:"Acute myocardial infarction", cat:"Cardiovascular", cls:"cat-cardio", rate:1.3, bar:"#D85A30" },
+  { name:"Hip / pelvic fracture", cat:"Musculoskeletal", cls:"cat-msk", rate:1.2, bar:"#1D9E75" },
+  { name:"Endometrial cancer (females only)", cat:"Cancer", cls:"cat-cancer", rate:1.1, bar:"#E24B4A" },
+  { name:"Urologic cancer", cat:"Cancer", cls:"cat-cancer", rate:0.9, bar:"#E24B4A" },
+];
+
+data.sort((a,b) => b.rate - a.rate);
+const max = data[0].rate;
+const tbody = document.getElementById('tbody');
+data.forEach((d, i) => {
+  const pct = (d.rate / max * 100).toFixed(1);
+  tbody.innerHTML += `<tr>
+    <td class="rank r">${i+1}</td>
+    <td style="color:var(--color-text-primary)">${d.name}</td>
+    <td><span class="cat-badge ${d.cls}">${d.cat}</span></td>
+    <td class="r" style="color:var(--color-text-primary);font-weight:500">${d.rate.toFixed(1)}%</td>
+    <td class="r bar-wrap">
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${d.bar}"></div></div>
+    </td>
+  </tr>`;
+});
+</script>

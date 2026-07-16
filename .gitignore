@@ -3,4 +3,5 @@
 
 # ...except the published page and this ignore file
 !index.html
+!cms_30_chronic_conditions_prevalence.html
 !.gitignore
