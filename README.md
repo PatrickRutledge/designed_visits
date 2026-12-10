@@ -1,87 +1,121 @@
-# Medicare Preventive Services — Clinical Reference
+# Top Thirty Chronic Condition - Example Visit Templates
 
-One-page clinical and operational reference for **32 Medicare preventive services**, built for primary care practices intentionally directing a proactive plan of care.
+Visit guides for the **30 chronic conditions** tracked by the CMS Chronic Conditions Data Warehouse (CCW). 
 
-**[View Online →](https://patrickrutledge.github.io/preventative_services/)**
+**[View Visit templates Online →](https://patrickrutledge.github.io/designed_visits/)**
 
-Each service is organized for delivery of service: who qualifies by scope of practice, how often or frequency of activity, some suggested codes to bill, progression of service, suggestions for how to document service, and owner or responsible part for task.
+Part of a set of open primary care references. See [Related references](#related-references).
 
-## What's on each service card
+---
 
-| Section | What it gives you |
+## What's in each visit template
+
+Each condition opens into a card with these tabs:
+
+| Tab | Content |
 |---|---|
-| **Frequency and eligibility** | How often Medicare suggests the service be performed and who qualifies |
-| **Billing codes** |  preventive codes flagged with cost-sharing notes |
-| **Qualified providers** | Clinician scope of practice |
-| **Care cascade** |Triggers for service and next step: labs to order, referrals, follow-up visits, program enrollment |
-| **Documentation template** | Example HPI, ROS, physical exam, and assessment and plan, aligned to the 1995/1997 E/M guidelines |
-| **Role-based tasks** | Division of labor by scope of practice (provider, nurse or MA, front desk), with the related codes |
+| **Clinical monitoring** | The monitoring schedule (labs, imaging, exam, functional surveys) by frequency, from CMID monitoring |
+| **Billing & providers** | E/M, care management and add-on codes that typically apply, and clinician by scope of practice |
+| **Care cascade** | The orders, referrals, follow-up scheduling and program enrollment with triggers |
+| **Note template** | An example structured HPI, targeted ROS, focused exam, and assessment and plan for the condition |
+| **Care-plan tasks** | Scope of practice for provider, RN, MA and care manager, with the related codes |
+| **Medicare preventive** | The Medicare preventive services that apply to the condition. |
+| **Source notes** | Where guidelines disagree, guideline currency and other notes carried over from CMID monitoring |
 
-## Services covered
+Each card header also shows the condition's ICD-10 family, CCW prevalence rank, the associations behind the recommendations, and typical follow-up.
 
-29 cards cover all 32 services on the CMS chart. Some cards group closely related services. Use the tier filters to narrow list.
+## Conditions covered
 
-**Tier 1 — Complete visits**
-Welcome to Medicare (IPPE) · Annual Wellness Visit (AWV) · Cardiovascular behavioral therapy · Prolonged preventive services (add-on)
+All 30 CCW conditions, ordered by prevalence rank (2022 data):
 
-**Tier 2 — Referred screenings**
-Abdominal aortic aneurysm · Bone mass measurement (DXA) · Lung cancer screening (LDCT) · Screening mammogram · Colorectal cancer screening · Glaucoma screening · Cervical and vaginal cancer screening
+1. Hypertension
+2. Hyperlipidemia
+3. Rheumatoid arthritis / osteoarthritis
+4. Benign prostatic hyperplasia
+5. Diabetes mellitus (type 2)
+6. Cataract
+7. Ischemic heart disease
+8. Anemia
+9. Hypothyroidism
+10. Depression / bipolar / mood disorders
+11. Chronic kidney disease
+12. Glaucoma
+13. Atrial fibrillation and flutter
+14. COPD
+15. Heart failure
+16. Osteoporosis
+17. Prostate cancer
+18. Non-Alzheimer's dementia
+19. Breast cancer (female)
+20. Asthma
+21. Stroke / TIA
+22. Alzheimer's disease
+23. Parkinson's disease
+24. Colorectal cancer
+25. Acute myocardial infarction
+26. Pneumonia (all-cause)
+27. Lung cancer
+28. Hip / pelvic fracture
+29. Endometrial cancer
+30. Urologic cancer (bladder and renal cell)
 
-**Tier 3 — In-office assessments**
-Cardiovascular disease screening (lipids) · Depression · Alcohol misuse · Diabetes · Obesity counseling · Tobacco cessation · HIV · Hepatitis B and C · STI screening and counseling · Prostate cancer screening · PrEP for HIV prevention
+A companion page, [CMS 30 chronic conditions prevalence](https://patrickrutledge.github.io/designed_visits/cms_30_chronic_conditions_prevalence.html), ranks the conditions by 2022 Medicare fee-for-service prevalence (CCW Table B.2.a, April 2024).
 
-**Tier 4 — Immunizations**
-Influenza · Pneumococcal · Hepatitis B · COVID-19
+## How content is sourced
 
-**Tier 5 — Referred programs**
-Diabetes self-management training (DSMT) · Medical nutrition therapy (MNT) · Medicare Diabetes Prevention Program (MDPP)
+- **Clinical monitoring** comes from [CMID monitoring](https://github.com/PatrickRutledge/topthirty), which footnotes every recommendation and follows a fixed order of authority: CMS and federal agencies first, then specialty societies, then disease foundations.
+- **Medicare preventive services** come from [Preventive services](https://github.com/PatrickRutledge/preventative_services), based on the CMS Medicare Preventive Services chart (MLN006559, October 2026).
+- **Billing framework** follows the 2026 CMS rules for office visits, the visit-complexity add-on, and chronic and principal care management.
 
 ## Who it's for
 
-- **Physicians, NPs and PAs** shows a full workup and documentation collected from industry sources in one location
-- **Nurses, MAs and care coordinators**   orders, issue and follow up referrals and schedule services
-- **Practice administrators and billing staff** service specification with frequency and rules for intentional delivery
-- **Educators and trainees** illustrates how preventive care is delivered in primary care
+- **Physicians, NPs and PAs** running condition-focused chronic-care visits
+- **Nurses, MAs and care managers** who prepares visits, closes care gaps and runs CCM or PCM programs
+- **Practice administrators and quality leads** standardizing visit workflows, templates and staffing roles
+- **Health-IT and EHR teams** building visit templates, order sets and health maintenance rules
+- **Educators and trainees** learning how a chronic-care visit is structured from start to finish
 
 ## How to use it
 
-- **Filter by tier**  focus on visits, screenings, in-office assessments, immunizations or programs.
-- **Filter the care cascade by action** (order or lab, refer out, schedule follow-up, enroll in program) to see the tasks or activity for each service.
-- **Print** any view for a huddle, onboarding or a work instruction manual.
+- **Search** by condition, ICD-10 family, monitoring item, task or keyword.
+- **Filter by category**: cardiovascular, metabolic, musculoskeletal, mental health, neurologic, renal, respiratory, ophthalmic or cancer.
+- **Open a card** and move through the tabs in visit order: monitoring, billing, cascade, note, tasks, preventive services.
+- **Print** for huddles, onboarding or a clinic binder. Printing expands every tab.
 
-The reference is a single self-contained `index.html` with no build step. Open it locally and view with browser or check out the published page. 
+The reference is a single self-contained `index.html` with no build step. Open it locally or browse the published page.
 
-## Sources and currency
+## Currency and revision history
 
-- CMS Medicare Preventive Services chart (**MLN006559, October 2026**)
-- 2026 Medicare Physician Fee Schedule (Alabama, Locality 01)
-- 1995 and 1997 CMS Documentation Guidelines for E/M Services
+**Last revised: November 2026.**
 
-Medicare coverage rules and codes change every year, and sometimes in between. Check the date above and confirm against current CMS publications to determine the appropriate code or frequency limit.
+Monitoring content was updated with the November 2026 CMID revision, and each visit gained a "Medicare preventive" tab drawn from the October 2026 CMS chart. The notes, including what changed and what is still open, are in [CMID monitoring's revision record](https://github.com/PatrickRutledge/topthirty/tree/main/revisions/2026-11).
 
 ## Important notes
 
-- **Reference, not advice.** This is a planning and education resource. It is not a piece of medical, legal or billing advice. Coverage decisions belong to Medicare and your Medicare Administrative Contractor (MAC).  Clinical decisions should be made by a clinician.
-- **Example documentation is illustrative.** The HPI, ROS, exam and plan text describe fictional sample patients. 
+- **Reference, not advice.** This is a planning, education and documentation-support resource. It is not medical, legal or billing advice, a patient-specific order set, or a guarantee of coverage. Clinical decisions remain with the treating clinician.
+- **Bill what you did.** Select E/M levels from the work actually performed and documented. Confirm CPT and HCPCS rules, NCCI edits, supervision, frequency, medical necessity, payer policy and local coverage before billing.
+- **Don't copy forward.** The note templates are a structure, not content. Document only findings that were actually obtained.
+- **Guidelines and coverage change.** Check the revision date above and the underlying source before relying on a specific recommendation or code.
 - **CPT notice.** CPT® is a registered trademark of the American Medical Association. CPT codes and descriptions are copyright the American Medical Association. All rights reserved.
 
 ## Related references
 
-Part of a set of open primary care references:
-
-- **[CMID — Clinical Monitoring Intelligence Database](https://github.com/PatrickRutledge/topthirty)**: monitoring recommendations for the 30 CMS chronic conditions
-- **[Chronic condition visit templates](https://github.com/PatrickRutledge/designed_visits)**: complete visit guides for the same 30 conditions
-- **[Primary care screener reference](https://github.com/PatrickRutledge/screeners)**: validated screening instruments with billing and deployment protocols
-- **[Care-plan workflow](https://github.com/PatrickRutledge/care_plan)**: care-plan processes anchored to CDA data
-- **[Chronos Archive](https://github.com/PatrickRutledge/chronic_histories)**: synthetic patient records for training and testing
+| Reference | What it covers |
+|---|---|
+| **[CMID monitoring](https://github.com/PatrickRutledge/topthirty)** | Monitoring recommendations for the 30 CMS chronic conditions |
+| **Visit templates** (this one) | Complete visit guides for the same 30 conditions, built on CMID monitoring |
+| **[Preventive services](https://github.com/PatrickRutledge/preventative_services)** | All 32 Medicare preventive services with codes, care cascades and documentation templates |
+| **[Screeners](https://github.com/PatrickRutledge/screeners)** | Validated screening instruments with billing and deployment protocols |
+| **[Care-plan workflow](https://github.com/PatrickRutledge/care_plan)** | Care-plan processes anchored to CDA data |
+| **[Chronos Archive](https://github.com/PatrickRutledge/chronic_histories)** | Synthetic patient records for training and testing |
 
 ## Feedback and corrections
 
-Find an outdated code, a coverage change or an error? [Open an issue](https://github.com/PatrickRutledge/preventative_services/issues) and please include the source for the correction.
+Find an outdated recommendation, a billing change or an error? [Open an issue](https://github.com/PatrickRutledge/designed_visits/issues) with the condition, the tab and please include a source for the correction.
 
 ## License
 
-Content is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use with attribution. For commercial use, contact [Aether Forge](https://aetherforge.us).
+Content is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use with attribution. For commercial use, contact [Aether Forge](https://aetherforge.us). CMS publications, cited guidelines and coding systems remain under their owners' terms.
 
 ## Support
 
